@@ -21,7 +21,7 @@ local abrir = Instance.new("ImageButton")
 abrir.Size = UDim2.new(0,60,0,60)
 abrir.Position = UDim2.new(0,20,0.5,-30)
 abrir.BackgroundColor3 = Color3.fromRGB(30,30,30)
-abrir.Image = "rbxassetid://95225370761328"
+abrir.Image = "rbxassetid://131020468565468"
 abrir.Parent = gui
 
 local abrirCorner = Instance.new("UICorner")
@@ -77,14 +77,14 @@ hub.Visible = false
 hub.Parent = gui
 local bordaHub = Instance.new("UIStroke")
 bordaHub.Thickness = 3
-bordaHub.Color = Color3.fromRGB(255,0,0)
+bordaHub.Color = Color3.fromRGB(128,0,255)
 bordaHub.Transparency = 0
 bordaHub.Parent = hub
 local fundo = Instance.new("ImageLabel")
 fundo.Size = UDim2.new(1,0,1,0)
 fundo.Position = UDim2.new(0,0,0,0)
 fundo.BackgroundTransparency = 1
-fundo.Image = "rbxassetid://92961677147239"
+fundo.Image = "rbxassetid://131020468565468"
 fundo.ImageTransparency = 0
 fundo.ScaleType = Enum.ScaleType.Crop
 fundo.ZIndex = 1
@@ -94,7 +94,7 @@ local titulo = Instance.new("TextLabel")
 titulo.Size = UDim2.new(1,0,0,30)
 titulo.Position = UDim2.new(0,0,0,0)
 titulo.BackgroundTransparency = 1
-titulo.Text = "Made By Darkness Hub v1.0"
+titulo.Text = "Made By Darkness Hub v2.0"
 titulo.TextColor3 = Color3.fromRGB(255,255,255)
 titulo.TextScaled = true
 titulo.Parent = hub
@@ -219,14 +219,14 @@ fovBox.Parent = hub
 local fovCircle = Instance.new("Frame")
 fovCircle.Size = UDim2.new(0,90,0,90)
 fovCircle.AnchorPoint = Vector2.new(0.5,0.5)
-fovCircle.Position = UDim2.new(0.5,0,0.5,0)
+fovCircle.Position = UDim2.new(0.5,0,0.44,0)
 fovCircle.BackgroundTransparency = 1
 fovCircle.Visible = false
 fovCircle.Parent = gui
 
 local stroke = Instance.new("UIStroke")
 stroke.Thickness = 3
-stroke.Color = Color3.fromRGB(255,0,0)
+stroke.Color = Color3.fromRGB(128,0,255)
 stroke.Parent = fovCircle
 
 local corner = Instance.new("UICorner")
@@ -314,7 +314,15 @@ for _,plr in pairs(Players:GetPlayers()) do
 
 if plr ~= player
 and plr.Character
-and plr.Character:FindFirstChild("Head") then
+and plr.Character.Parent
+and plr.Character:FindFirstChild("Head")
+and plr.Character:FindFirstChild("Humanoid") then
+
+local humanoid = plr.Character.Humanoid
+
+if humanoid.Health <= 0 then
+continue
+end
 
 local head = plr.Character:FindFirstChild("Head")
 
@@ -358,7 +366,7 @@ alvo.Position
 
 camera.CFrame = camera.CFrame:Lerp(
 mira,
-1.12
+1.00
 )
 
 end
